@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeltaForge apt repository</title>
+  <style>
+    body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0F1318;color:#F1F2F4;margin:0;padding:3rem 1.25rem;line-height:1.6}
+    main{max-width:760px;margin:0 auto}
+    h1{color:#D99776;font-weight:600;margin-bottom:.25rem}
+    p{color:#C7CBD1}
+    pre{background:#171C22;border:1px solid #2A313A;border-radius:8px;padding:1rem;overflow:auto;color:#F1F2F4}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    a{color:#D99776}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DeltaForge apt repository</h1>
+    <p>Signed Debian and Ubuntu packages for DeltaForge. Add the repository, then install with apt.</p>
+    <pre><code>curl -fsSL https://deltaforge.org/pubkey.asc \
+  | sudo gpg --dearmor -o /etc/apt/keyrings/deltaforge.gpg
+
+echo "deb [signed-by=/etc/apt/keyrings/deltaforge.gpg] https://apt.deltaforge.org stable main" \
+  | sudo tee /etc/apt/sources.list.d/deltaforge.list
+
+sudo apt update
+sudo apt install deltaforge-cli</code></pre>
+    <p>See <a href="https://deltaforge.org">deltaforge.org</a> for documentation and other install methods.</p>
+  </main>
+</body>
+</html>
